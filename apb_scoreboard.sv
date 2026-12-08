@@ -136,3 +136,56 @@ class apb_scoreboard extends uvm_scoreboard;
         end
 
     endfunction
+
+
+    // ============================================================
+    // End-of-test scoreboard summary
+    // ============================================================
+    virtual function void report_phase(uvm_phase phase);
+        super.report_phase(phase);
+
+        `uvm_info(get_type_name(),
+                  {"========================================",
+                   "=== SCOREBOARD SUMMARY TABLE ===",
+                   "========================================"},
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  $sformatf("| %-20s | %10s |", "Transaction Type", "Count"),
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  "|----------------------|------------|",
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  $sformatf("| %-20s | %10d |", "Total Transactions", total_txn),
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  $sformatf("| %-20s | %10d |", "Write OK", write_ok),
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  $sformatf("| %-20s | %10d |", "Write Error", write_err),
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  $sformatf("| %-20s | %10d |", "Read OK", read_ok),
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  $sformatf("| %-20s | %10d |", "Read Mismatch", read_mismatch),
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  $sformatf("| %-20s | %10d |", "Read Error", read_err),
+                  UVM_LOW)
+
+        `uvm_info(get_type_name(),
+                  "========================================",
+                  UVM_LOW)
+
+    endfunction
+
+endclass
